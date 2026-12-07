@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CF Skill Coach — настройки</title>
+    <link rel="stylesheet" href="../ui/coach.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="cfc-app cfc-options">
+      <header class="opt-head">
+        <div id="brand"></div>
+        <div class="opt-head-meta">
+          <span class="opt-version">v1.0</span>
+          <a href="https://codeforces.com" target="_blank" rel="noopener noreferrer">Codeforces</a>
+        </div>
+      </header>
+
+      <main class="opt-main">
+        <div class="opt-intro">
+          <h1>Настройки тренера</h1>
+          <p>
+            Coach читает публичную статистику через официальный API Codeforces и подбирает задачи,
+            которые закрывают слабые темы. Пароль от аккаунта не нужен и нигде не хранится.
+          </p>
+        </div>
+
+        <div id="profile-card" class="opt-profile-card">
+          <div class="opt-profile-skeleton"></div>
+        </div>
+
+        <section class="opt-card">
+          <div class="opt-card-head">
+            <div>
+              <h2>Аккаунт Codeforces</h2>
+              <p>Хэндл, по которому строится анализ посылок.</p>
+            </div>
+          </div>
+          <form id="handle-form" class="opt-inline">
+            <input
+              id="handle-input"
+              class="cfc-input"
+              type="text"
+              name="handle"
+              placeholder="например, tourist"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="64"
+            />
+            <button id="handle-save" class="cfc-btn cfc-btn-primary" type="submit">Проверить и сохранить</button>
+          </form>
+          <div id="handle-error" class="cfc-form-error" hidden></div>
+          <p class="opt-hint">
+            Публичные данные: рейтинг, посылки, вердикты. Логин и пароль не используются.
+          </p>
+        </section>
+
+        <section class="opt-card">
+          <h2>Зона сложности</h2>
+          <p>
+            Coach ищет задачи относительно твоего текущего рейтинга. Небольшой выход из зоны комфорта
+            даёт лучший прирост, чем задачи «на повторение».
+          </p>
+
+          <div class="opt-slider">
+            <div class="opt-slider-head">
+              <label for="growth-min">Нижняя граница</label>
+              <output id="growth-min-out">−100</output>
+            </div>
+            <input id="growth-min" type="range" min="-400" max="300" step="10" />
+          </div>
+
+          <div class="opt-slider">
+            <div class="opt-slider-head">
+              <label for="growth-max">Верхняя граница</label>
+              <output id="growth-max-out">+250</output>
+            </div>
+            <input id="growth-max" type="range" min="50" max="700" step="10" />
+          </div>
+
+          <div id="window-preview" class="opt-window-preview"></div>
+        </section>
+
+        <section class="opt-card">
+          <h2>Качество задач</h2>
+          <p>
+            Слишком редкие задачи сложно разобрать после контеста. Фильтр отсекает задачи, которые
+            решили меньше указанного числа участников.
+          </p>
+          <div class="opt-slider">
+            <div class="opt-slider-head">
+              <label for="min-solved">Минимум успешных решений</label>
+              <output id="min-solved-out">200</output>
+            </div>
+            <input id="min-solved" type="range" min="0" max="2000" step="50" />
+          </div>
+        </section>
+
+        <section class="opt-card">
+          <h2>Темы</h2>
+          <p>
+            Клик по теме переключает режим: <b>фокус</b> → <b>исключить</b> → <b>сброс</b>.
+            Фокусные темы получают бонус в скоринге, исключённые — никогда не предлагаются.
+          </p>
+          <div class="opt-legend">
+            <span class="opt-tag is-focus">Фокус</span>
+            <span class="opt-tag is-excluded">Исключено</span>
+            <span class="opt-legend-count" id="tag-count">0 в фокусе · 0 исключено</span>
+          </div>
+          <input id="tag-search" class="cfc-input opt-tag-search" type="search" placeholder="Поиск темы: графы, dp, строки…" />
+          <div id="tag-grid" class="opt-tags"></div>
+          <label class="opt-toggle">
+            <input id="only-focus" type="checkbox" />
+            <span>
+              <b>Только фокусные темы</b>
+              <small>Если выбраны темы в фокусе — предлагать задачи только с ними.</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="opt-card">
+          <h2>Интерфейс</h2>
+          <label class="opt-toggle">
+            <input id="notifications" type="checkbox" />
+            <span>
+              <b>Уведомления о вердикте</b>
+              <small>Показывать системное уведомление, когда задача получает OK.</small>
+            </span>
+          </label>
+          <label class="opt-toggle">
+            <input id="show-panel" type="checkbox" />
+            <span>
+              <b>Кнопка и подсказки на Codeforces</b>
+              <small>Плавающая кнопка, баннер на странице задачи и подсветка в задачах.</small>
+            </span>
+          </label>
+        </section>
+
+        <section class="opt-card opt-danger">
+          <h2>Данные</h2>
+          <p>
+            Локальный кэш задач и посылок, активная задача и история решений. Настройки также будут
+            сброшены.
+          </p>
+          <button id="reset" class="cfc-btn cfc-btn-danger-ghost" type="button">Удалить все данные</button>
+        </section>
+      </main>
+
+      <footer class="opt-savebar">
+        <div id="save-status" class="opt-save-status"></div>
+        <button id="save-settings" class="cfc-btn cfc-btn-primary" type="button">Сохранить настройки</button>
+      </footer>
+
+      <div id="toast" class="cfc-toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <script src="../core/coach.js"></script>
+    <script src="../ui/view.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

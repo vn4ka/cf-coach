@@ -1,0 +1,13 @@
+{
+  "name": "cf-skill-coach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Codeforces skill-coach browser extension: personalized problem recommendations and automatic verdict tracking.",
+  "scripts": {
+    "test": "node --test test/",
+    "test:live": "node test/live-smoke.js",
+    "icons": "python3 scripts/make_icons.py",
+    "test:e2e": "NODE_PATH=/home/vn4k/node_modules node test/e2e.js"
+  }
+}

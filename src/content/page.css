@@ -1,0 +1,40 @@
+/* Styles injected into Codeforces pages themselves (row highlights only). */
+
+#cf-coach-banner-root,
+.cfc-banner-host {
+  display: block;
+  margin: 0 0 14px;
+  clear: both;
+}
+
+tr.cfc-row-highlight > td {
+  background: rgba(91, 140, 255, 0.11) !important;
+}
+
+tr.cfc-row-active > td {
+  background: rgba(46, 204, 113, 0.1) !important;
+}
+
+.cfc-row-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 7px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #5b8cff, #8b5cf6);
+  color: #fff !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: 2px;
+  white-space: nowrap;
+  text-decoration: none !important;
+  box-shadow: 0 2px 7px rgba(91, 140, 255, 0.3);
+}
+
+.cfc-row-chip--active {
+  background: linear-gradient(135deg, #2ecc71, #14a85a);
+  box-shadow: 0 2px 7px rgba(46, 204, 113, 0.28);
+}

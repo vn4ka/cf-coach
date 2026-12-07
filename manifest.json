@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "CF Skill Coach — задачи для роста",
+  "short_name": "CF Coach",
+  "version": "1.0.0",
+  "description": "Подбирает задачи Codeforces под твой уровень и слабые темы и автоматически проверяет вердикт.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications"],
+  "host_permissions": ["https://codeforces.com/*", "https://*.codeforces.com/*"],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "action": {
+    "default_title": "CF Skill Coach",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://codeforces.com/*", "https://*.codeforces.com/*"],
+      "exclude_matches": [
+        "https://codeforces.com/api/*",
+        "https://*.codeforces.com/api/*"
+      ],
+      "js": ["src/core/coach.js", "src/ui/view.js", "src/content/panel.js"],
+      "css": ["src/content/page.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/ui/coach.css", "icons/*.png"],
+      "matches": ["https://codeforces.com/*", "https://*.codeforces.com/*"]
+    }
+  ]
+}
